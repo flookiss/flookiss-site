@@ -1,0 +1,1115 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flookiss — Portfolio</title>
+
+<style>
+:root {
+    --bg: #050507;
+    --card: rgba(18, 18, 24, .72);
+    --text: #f5f5f7;
+    --muted: #92929f;
+    --accent: #ff3cac;
+    --accent2: #c58cff;
+    --border: rgba(255,255,255,.08);
+    --glow: rgba(155,92,255,.35);
+}
+
+body.blue-theme {
+    --bg: #020609;
+    --card: rgba(5, 16, 22, .78);
+    --accent: #00eaff;
+    --accent2: #6fffff;
+    --glow: rgba(0,234,255,.35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background .5s ease, color .5s ease;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+        radial-gradient(circle at 20% 20%, var(--glow), transparent 28%),
+        radial-gradient(circle at 80% 30%, var(--glow), transparent 25%),
+        radial-gradient(circle at 50% 90%, var(--glow), transparent 30%);
+    filter: blur(50px);
+    animation: backgroundMove 10s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundMove {
+    from { transform: scale(1) translateY(0); }
+    to { transform: scale(1.15) translateY(-30px); }
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    padding: 15px 0;
+    backdrop-filter: blur(18px);
+    background: rgba(5,5,7,.55);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.logo span {
+    color: var(--accent);
+    transition: color .4s;
+}
+
+.theme-btn {
+    border: 1px solid var(--accent);
+    background: rgba(255,255,255,.03);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 15px transparent;
+}
+
+.theme-btn:hover {
+    box-shadow: 0 0 20px var(--glow);
+    transform: translateY(-2px);
+}
+.menu {
+    display: flex;
+    gap: 22px;
+}
+
+.menu a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.menu a:hover {
+    color: var(--accent);
+}
+.menu {
+    display: flex;
+    gap: 22px;
+}
+
+.menu a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.menu a:hover {
+    color: var(--accent);
+}
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 110px 0 70px;
+}
+
+.hero-content {
+    width: 100%;
+}
+
+.avatar {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #050507;
+    box-shadow: 0 0 45px var(--glow);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: clamp(48px, 13vw, 86px);
+    line-height: .95;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), white);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #35ff7c;
+    box-shadow: 0 0 12px #35ff7c;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn {
+    text-decoration: none;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 13px;
+    border: 1px solid var(--accent);
+    background: rgba(255,255,255,.04);
+    transition: .3s;
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: #050507;
+    font-weight: 700;
+    box-shadow: 0 0 25px var(--glow);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px var(--glow);
+}
+
+section {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 25px;
+    backdrop-filter: blur(16px);
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--glow);
+}
+
+.about-text {
+    color: #bdbdc8;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.highlight {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill {
+    text-align: center;
+}
+
+.skill h3 {
+    margin-bottom: 8px;
+}
+
+.skill p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.learning-card h3 {
+    margin-bottom: 10px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 12px var(--glow);
+    transition: width 1.2s ease;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.terminal {
+    background: #030304;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 35px var(--glow);
+}
+
+.terminal-top {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.terminal-body {
+    padding: 20px;
+    min-height: 240px;
+    font-family: monospace;
+    color: #d9d9df;
+    line-height: 1.7;
+}
+
+.terminal-line {
+    color: var(--accent);
+}
+
+#terminalInput {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 15px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.project {
+    min-height: 220px;
+}
+
+.project-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.project h3 {
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.socials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.social {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.social small {
+    color: var(--muted);
+}
+
+.easter {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 45px;
+    font-size: 13px;
+}
+
+.easter span {
+    color: var(--accent);
+    cursor: pointer;
+}
+
+footer {
+    padding: 50px 0;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+
+    .skills,
+    .learning-grid,
+    .projects,
+    .socials {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 38px;
+    }
+
+    .card {
+        padding: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+
+    <a href="#" class="logo">flook<span>iss</span></a>
+
+    <nav class="menu">
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#socials">Контакты</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()" id="themeButton">
+        💜 Purple
+    </button>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="avatar" id="avatar">F</div>
+
+        <h1>flookiss</h1>
+
+        <p>
+            Начинающий разработчик · Вайбкодер · AI<br>
+            Я только начинаю свой путь в программировании,
+            учусь создавать сайты и экспериментирую с технологиями.
+        </p>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Сейчас учусь кодить
+        </div>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn primary">Мои проекты</a>
+            <a href="#terminal" class="btn">Терминал</a>
+            <a href="#socials" class="btn">Связаться</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="container">
+
+        <h2 class="section-title">Обо мне</h2>
+        <p class="section-subtitle">Без понтов — я реально только начинаю.</p>
+
+        <div class="card">
+            <p class="about-text">
+                Я <span class="highlight">flookiss</span>.
+                Сейчас я абсолютный новичок в программировании и только
+                начинаю разбираться в HTML, CSS, JavaScript и AI.
+                Большую часть вещей я пока делаю с помощью ИИ,
+                но моя цель — постепенно понимать код самому,
+                а не просто копировать его.
+                <br><br>
+                Этот сайт — мой первый настоящий проект.
+                Поэтому прогресс пока маленький, но я только начал.
+                Главное — двигаться дальше. 🚀
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="container">
+
+        <h2 class="section-title">Что я сейчас изучаю</h2>
+        <p class="section-subtitle">
+            Пока уровень маленький — зато всё впереди.
+        </p>
+
+        <div class="learning-grid">
+
+            <div class="card learning-card">
+                <h3>HTML</h3>
+                <div class="progress-info">
+                    <span>Новичок</span>
+                    <span>12%</span>
+                </div>
+                <div class="progress"><span></span></div>
+            </div>
+
+            <div class="card learning-card">
+                <h3>CSS</h3>
+                <div class="progress-info">
+                    <span>Новичок</span>
+                    <span>10%</span>
+                </div>
+                <div class="progress">
+                    <span style="width:10%"></span>
+                </div>
+            </div>
+
+            <div class="card learning-card">
+                <h3>JavaScript</h3>
+                <div class="progress-info">
+                    <span>Почти с нуля</span>
+                    <span>5%</span>
+                </div>
+                <div class="progress">
+                    <span style="width:5%"></span>
+                </div>
+            </div>
+
+            <div class="card learning-card">
+                <h3>AI / Vibe Coding</h3>
+                <div class="progress-info">
+                    <span>Начинаю разбираться</span>
+                    <span>15%</span>
+                </div>
+                <div class="progress">
+                    <span style="width:15%"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="container">
+
+        <h2 class="section-title">Моя статистика</h2>
+
+        <div class="stats">
+
+            <div class="card stat">
+                <span class="stat-number">1</span>
+                <span class="stat-label">Первый сайт</span>
+            </div>
+
+            <div class="card stat">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Годы опыта</span>
+            </div>
+
+            <div class="card stat">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Желание учиться</span>
+            </div>
+
+            <div class="card stat">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Вайба</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="container">
+
+        <h2 class="section-title">Навыки</h2>
+        <p class="section-subtitle">То, с чем я сейчас знакомлюсь.</p>
+
+        <div class="skills">
+
+            <div class="card skill">
+                <h3>HTML</h3>
+                <p>Структура сайтов</p>
+            </div>
+
+            <div class="card skill">
+                <h3>CSS</h3>
+                <p>Дизайн и анимации</p>
+            </div>
+
+            <div class="card skill">
+                <h3>JavaScript</h3>
+                <p>Интерактивность</p>
+            </div>
+
+            <div class="card skill">
+                <h3>AI</h3>
+                <p>Использую ИИ для обучения</p>
+            </div>
+
+            <div class="card skill">
+                <h3>Vibe Coding</h3>
+                <p>Создание проектов с ИИ</p>
+            </div>
+
+            <div class="card skill">
+                <h3>GitHub</h3>
+                <p>Изучаю разработку</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal" id="terminal">
+    <div class="container">
+
+        <h2 class="section-title">Terminal</h2>
+        <p class="section-subtitle">
+            Попробуй ввести команду.
+        </p>
+
+        <div class="terminal">
+
+            <div class="terminal-top">
+                ● ● ● &nbsp; flookiss-terminal
+            </div>
+
+            <div class="terminal-body" id="terminalOutput">
+                <div>Добро пожаловать в терминал flookiss.</div>
+                <div>
+                    Напиши <span class="terminal-line">help</span>,
+                    чтобы увидеть команды.
+                </div>
+                <br>
+
+                <div>
+                    <span class="terminal-line">flookiss@portfolio:~$</span>
+                    <input
+                        id="terminalInput"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="введи команду..."
+                    >
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal" id="projects">
+    <div class="container">
+
+        <h2 class="section-title">Проекты</h2>
+        <p class="section-subtitle">
+            Пока проектов мало. Я только начинаю 😈
+        </p>
+
+        <div class="projects">
+
+            <div class="card project">
+                <div class="project-icon">🌐</div>
+                <h3>Portfolio</h3>
+                <p>
+                    Мой первый полноценный сайт-портфолио.
+                    Сделан с помощью HTML, CSS, JavaScript и AI.
+                </p>
+                <a href="#">Ты уже здесь →</a>
+            </div>
+
+            <div class="card project">
+                <div class="project-icon">🤖</div>
+                <h3>AI Project</h3>
+                <p>
+                    Экспериментальный проект с использованием
+                    искусственного интеллекта.
+                </p>
+                <a href="#">Скоро →</a>
+            </div>
+
+            <div class="card project">
+                <div class="project-icon">🎮</div>
+                <h3>Game Project</h3>
+                <p>
+                    Идея небольшого игрового проекта.
+                    Пока находится на стадии задумки.
+                </p>
+                <a href="#">Скоро →</a>
+            </div>
+
+            <div class="card project">
+                <div class="project-icon">🚀</div>
+                <h3>Coming Soon</h3>
+                <p>
+                    Следующий проект появится здесь,
+                    когда я научусь делать больше вещей сам.
+                </p>
+                <a href="#">Скоро →</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="reveal" id="socials">
+    <div class="container">
+
+        <h2 class="section-title">Соцсети</h2>
+        <p class="section-subtitle">Можно найти меня здесь.</p>
+
+        <div class="socials">
+
+            <a class="card social"
+               href="https://t.me/therapiya666"
+               target="_blank">
+                <span>Telegram</span>
+                <small>@therapiya666</small>
+            </a>
+
+            <a class="card social"
+               href="#"
+               onclick="return false;">
+                <span>Discord</span>
+                <small>flookiss</small>
+            </a>
+
+            <a class="card social"
+               href="https://t.me/flookivibe"
+               target="_blank">
+                <span>flookivibe</span>
+                <small>Telegram-канал</small>
+            </a>
+
+            <a class="card social"
+               href="https://github.com/"
+               target="_blank">
+                <span>GitHub</span>
+                <small>flookiss</small>
+            </a>
+
+        </div>
+
+        <div class="easter">
+            Psst... <span id="secret">flookiss</span>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 flookiss · Сделано с помощью AI и огромного желания научиться 🚀
+    </div>
+</footer>
+
+<script>
+
+function toggleTheme() {
+
+    document.body.classList.toggle("blue-theme");
+
+    const button = document.getElementById("themeButton");
+
+    if (document.body.classList.contains("blue-theme")) {
+        button.textContent = "🩵 Neon Blue";
+    } else {
+        button.textContent = "💜 Purple";
+    }
+}
+const progressBars = document.querySelectorAll(".progress span");
+
+const progressObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.style.width = entry.target.dataset.progress;
+            progressObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.5
+});
+
+progressBars.forEach(bar => {
+    bar.dataset.progress = bar.style.width || "12%";
+    bar.style.width = "0";
+    progressObserver.observe(bar);
+});
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+});
+
+const input = document.getElementById("terminalInput");
+const output = document.getElementById("terminalOutput");
+
+input.addEventListener("keydown", function(event) {
+
+    if (event.key !== "Enter") return;
+
+    const command = input.value.trim().toLowerCase();
+
+    const oldLine = document.createElement("div");
+
+    oldLine.innerHTML =
+        '<span class="terminal-line">flookiss@portfolio:~$</span> '
+        + command;
+
+    output.insertBefore(oldLine, input.parentElement);
+
+    let response = "";
+
+    if (command === "help") {
+
+        response =
+        "Доступные команды: about, skills, projects, socials, clear";
+
+    } else if (command === "about") {
+
+        response =
+        "flookiss — новичок в программировании. Только начинает свой путь.";
+
+    } else if (command === "skills") {
+
+        response =
+        "HTML · CSS · JavaScript · AI · Vibe Coding · GitHub";
+
+    } else if (command === "projects") {
+
+        response =
+        "Portfolio · AI Project · Game Project · Coming Soon";
+
+    } else if (command === "socials") {
+
+        response =
+        "Telegram: @therapiya666 · Канал: @flookivibe";
+
+    } else if (command === "clear") {
+
+        output.innerHTML = `
+            <div>Терминал очищен.</div>
+            <br>
+            <div>
+                <span class="terminal-line">flookiss@portfolio:~$</span>
+                <input
+                    id="terminalInput"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="введи команду..."
+                >
+            </div>
+        `;
+
+        reconnectTerminal();
+        return;
+
+    } else if (command === "") {
+
+        response = "";
+
+    } else {
+
+        response =
+        "Команда не найдена. Напиши help.";
+
+    }
+
+    if (response) {
+
+        const responseLine = document.createElement("div");
+
+        responseLine.style.color = "#92929f";
+        responseLine.style.marginBottom = "8px";
+        responseLine.textContent = response;
+
+        output.insertBefore(responseLine, input.parentElement);
+
+    }
+
+    input.value = "";
+
+});
+
+function reconnectTerminal() {
+
+    const newInput = document.getElementById("terminalInput");
+
+    newInput.focus();
+
+    newInput.addEventListener("keydown", function(event) {
+
+        if (event.key !== "Enter") return;
+
+        const command = newInput.value.trim().toLowerCase();
+
+        const line = document.createElement("div");
+
+        line.innerHTML =
+            '<span class="terminal-line">flookiss@portfolio:~$</span> '
+            + command;
+
+        output.insertBefore(line, newInput.parentElement);
+
+        let response = "";
+
+        if (command === "help") response =
+            "Доступные команды: about, skills, projects, socials, clear";
+
+        else if (command === "about") response =
+            "flookiss — новичок в программировании. Только начинает свой путь.";
+
+        else if (command === "skills") response =
+            "HTML · CSS · JavaScript · AI · Vibe Coding · GitHub";
+
+        else if (command === "projects") response =
+            "Portfolio · AI Project · Game Project · Coming Soon";
+
+        else if (command === "socials") response =
+            "Telegram: @therapiya666 · Канал: @flookivibe";
+
+        else if (command === "clear") {
+
+            output.innerHTML = `
+                <div>Терминал очищен.</div>
+                <br>
+                <div>
+                    <span class="terminal-line">flookiss@portfolio:~$</span>
+                    <input
+                        id="terminalInput"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="введи команду..."
+                    >
+                </div>
+            `;
+
+            reconnectTerminal();
+            return;
+
+        } else if (command !== "") response =
+            "Команда не найдена. Напиши help.";
+
+        if (response) {
+
+            const responseLine = document.createElement("div");
+
+            responseLine.style.color = "#92929f";
+            responseLine.style.marginBottom = "8px";
+            responseLine.textContent = response;
+
+            output.insertBefore(responseLine, newInput.parentElement);
+
+        }
+
+        newInput.value = "";
+
+    });
+}
+
+let clicks = 0;
+
+document.getElementById("secret").addEventListener("click", function() {
+
+    clicks++;
+
+    if (clicks === 5) {
+
+        this.textContent = "👀 ТЫ НАШЁЛ ПАСХАЛКУ";
+
+        document.body.style.animation = "shake .4s";
+
+        setTimeout(() => {
+            document.body.style.animation = "";
+        }, 400);
+
+        clicks = 0;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
